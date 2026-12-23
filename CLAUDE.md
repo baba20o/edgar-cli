@@ -3,8 +3,8 @@
 <!-- UAF-GENERATED-START -->
 <!-- UAF-RENDERER-VERSION: uaf-js-0.2.1 -->
 <!-- UAF-SOURCE-FILES: agent-kernel.md,adapters/claude.md -->
-<!-- UAF-SOURCE-HASH: 7077f32f691198642931d1accf4235ab4c1cd5e05919297d07a935f87deae3f8 -->
-<!-- UAF-RENDERED-HASH: 0ca5568a4c88c3aba788bdb02c0d64414a3a326a01e6e6af9b3544b74bb4f1a1 -->
+<!-- UAF-SOURCE-HASH: 49b17fb316be2a2891de4d56933a32a2b008338d7173938e332b48b105fc85a4 -->
+<!-- UAF-RENDERED-HASH: 32629f002c7ba35ece5e1c46f1773f7a42c3f8e4338fcec8537d0e3a3bee8176 -->
 
 This repository uses Universal Agent Framework.
 
@@ -25,8 +25,9 @@ are not verifier evidence.
 
 ## Startup
 
-1. Run `uaf begin --query "<current topic>"`; add `--task <task-id> --for continue`
-   when resuming known work. Without `--task`, startup is a repository overview.
+1. Run `uaf begin --query "<current topic>"`. To continue named work add
+   `--work <name> --work-session <session> --for continue`; otherwise use
+   `--task <task-id> --for continue` for a known task. No selection means overview.
 2. Resolve shared integrity failures and selected-task blockers before mutation.
    Inspect ownership/scope with `uaf ops` before acting on unrelated queues;
    do not report, approve, or stop another session's work to clear startup.
@@ -40,18 +41,15 @@ are not verifier evidence.
 
 Use the smallest safe loop. A narrow, low-risk edit can remain lightweight.
 
-For repeated task inspection, optionally use `uaf work open <session-name>`, then
-`uaf work bind <name> --task <task-id> --work-session <session-name>`.
-`uaf work show <name> --work-session <session-name>` gives compact readiness.
-Pass the namespace explicitly across fresh shell calls; no global current task
-is selected. `task --name` creates/binds recoverably; `note --work` supports
-claims, decisions and handoffs. `closeout --work --prepare <action-name>` stores
-a frozen plan for `action show|apply`; it never refreshes stale intent silently.
-Ordinary assign/verify/review and fresh runtime launch also accept `--work`.
-Review/runtime targets require explicit `current` or an exact report/assignment
-ID; `current` is late-bound, not a saved approval. Ambiguity refuses; existing
-runs require their original recovery path. Names grant no additional authority.
-Run `uaf help work` for selectors, restore, and concurrent rebinding rules.
+Prefer named work for ordinary tasks. Use one namespace per worktree, branch
+and operator; pass `--work-session <session>` on each call or set
+`UAF_WORK_SESSION` in that shell. No global current task. `task --name` creates
+and binds recoverably. To bind existing work use `uaf work bind <name> --task
+<task-id> --work-session <session>`. Start each return with `uaf work next
+<name> --work-session <session>`; use `work show` for context and `work recovery`
+for interrupted activity. Inspect before retrying. Names do not grant authority.
+Use canonical IDs for unsupported or ambiguous workflows; `current` is a
+late-bound selector, never a saved approval. See `uaf help work`.
 
 Open a UAF task when work is resumable, risky, subjective, delegated,
 long-running, or explicitly mission-managed.
@@ -72,11 +70,16 @@ Do not use this surface for repositories whose sensitive content cannot be share
 ## Core Loop
 
 ```text
-uaf task --summary "<work>" --target "<outcome>" --scope "<scope>" --verifier-ids <ids>
-uaf note --type claim --task <task-id> --summary "<claim>"
-uaf verify bundle --ids <ids> --claim latest --task <task-id>
-uaf converge --task <task-id> --preview
-uaf converge --task <task-id> --apply --plan-hash <hash> --subgraph-revision <hash>
+uaf work open <session>
+uaf task --name <name> --work-session <session> --summary "<work>" --target "<outcome>" --scope "<scope>" --verifier-ids <ids>
+uaf work next <name> --work-session <session>
+# Implement, review and repair as needed before final verification.
+uaf note --work <name> --work-session <session> --type claim --summary "<claim>"
+uaf work verify <name> --work-session <session>
+uaf closeout --work <name> --work-session <session> --prepare <action>
+uaf action show <action> --work-session <session>
+# Only if the frozen effects are intended and still current:
+uaf action apply <action> --work-session <session>
 ```
 
 Use `uaf close` when convergence is not appropriate. A task with bound verifier
@@ -95,10 +98,12 @@ to unrelated work. The stale-plan response reports whether the selected task's
 relevant subgraph remained unchanged; that diagnostic never permits bypassing
 a fresh preview and review.
 
-Record non-proof operational signal with:
+Without a named handle, record the claim with
+`uaf note --type claim --task <task-id> --summary "<claim>"` instead.
+Record a non-proof operational signal on the intended task with:
 
 ```text
-uaf finding --type rough_edge|risk|idea|gap|bug --summary "<signal>" --scope "<scope>"
+uaf finding --type rough_edge --task <task-id> --summary "<signal>" --scope "<scope>"
 ```
 
 ## Delegation And Review
@@ -126,9 +131,14 @@ uaf finding --type rough_edge|risk|idea|gap|bug --summary "<signal>" --scope "<s
 - Review verdicts and orchestrator decisions route queues but never change task
   lifecycle alone. A confirmed rejected review appends an explicit `abort`
   event atomically; use changes requested when the task should continue.
-- Before committing non-trivial work, run an opposite-brand review with
-  `uaf adversarial-review`, address blockers, and record the reviewer verdict
-  plus orchestrator decision.
+- Before committing non-trivial work, run an opposite-brand review. On an
+  ordinary task without a thread prefer `uaf work review` (managed
+  `uaf adversarial-review`) with `--save <pin>`. Read the exact artifact, then
+  use `work decide` with that pin, explicit verdict and rationale. A pin is
+  not approval. After changes requested, repair and use `work recheck` with
+  the original pin, a repair summary and a fresh save label. Record the
+  reviewer verdict and orchestrator decision. Use canonical commands for
+  missions, multiple threads, dissent and exceptional cases.
 - Classify reviewer divergence before resolving it. Settle factual disputes by
   testing; use `uaf combo start divergence-debate` for bounded judgment disputes
   and escalate unconverged judgment to a human gate. Its three semantic rounds
@@ -231,7 +241,7 @@ Claude-specific guidance:
 - Prefer concise startup orientation over broad context loading.
 - Use UAF memory and ledger slices only when they are relevant to the task.
 - Preserve unrelated user changes.
-- Before committing non-trivial UAF work, run `uaf adversarial-review --from claude --brand opposite --prompt "<review prompt>" --scope "<scope>"`, address blockers, and record the review decision.
+- For a fresh ordinary review use `uaf work review <name> --work-session <session> --from claude --prompt "<review prompt>" --scope "<scope>" --save <pin>`. Check the selected profile with `--dry-run` before unfamiliar launches. For standalone review use `uaf adversarial-review --from claude --brand opposite --prompt "<review prompt>" --scope "<scope>"`. Address blockers and record the decision before committing non-trivial work.
 - When using detached workers, keep working only on disjoint scope and rejoin with `uaf runtime wait` before closeout.
 - Distinguish verified work from unverified work in final responses.
 

@@ -18,32 +18,32 @@
     "codex": "adapters/codex.md"
   },
   "content_hashes": {
-    "adapters/claude.md": "cee9ef97b93171835315b4a248672d35223c6d8dc4a809d471ae15bd27f5c001",
-    "adapters/codex.md": "1b15e9fea824d004f770e3fc27175381974162f64d9673fc322b2ea8421785d8",
-    "agent-kernel.md": "e49b6a1b0195e6298f76f1b196ae72628365ab96169247e8ad086b0ec8669269",
+    "adapters/claude.md": "a530ed808ec97e2d2164c0c29ec4c5c13d38f6ce7b2fdf1785d9018e58f34ba7",
+    "adapters/codex.md": "f651a55e94c29807ba6afa7a919d50bb50ac8058136d9a627c0b80b8a4e84804",
+    "agent-kernel.md": "5caf3532ef6c7abaf7d3cf24fcc37f8130f3985ec7c650787d699b1a246bd0a8",
     "checkpoint-contract.md": "b16eae8ef20e57bc75a442094e7cdef115c2ae714130fc6d265ee921d44a5fbf",
-    "doctrine.md": "180acbbfe75225a6e4def0de57bda7ddbaa558a936f7185333074980861166e9",
+    "doctrine.md": "c5548ddb48ba65dc552bcf1de1b1337e0d1fa4cf86f04eae3ca771b978b6ea36",
     "kernel.md": "5525097b237a889a73a9cf5e23ddc29b8f17d024cd91213ca2e5dc0b46db12c3",
-    "ledger-contract.md": "7398de47dc254bf68cae559ed9cef7fc6b4e1e738d30e1b755d4a3d973938bab",
+    "ledger-contract.md": "4e65e472498102a677bb811373dfcec89ea82218d6183de8e20d8d1500530532",
     "memory-contract.md": "511e59a313f3a863e9e0122856cc2e231366e0e9e5fad7622a753fb19cdab9a8",
     "runtime-reflexes/rules/rough-edges.v1.json": "5a71298c4bc36426f27f4e599e688f9ce6b08d2ff191c794c17d2a249f8d0c97",
     "runtime-reflexes/templates/rough-edges.v1.md": "15ecb9d61df75f6f7134d0d58d39e3792ca217fecaec10216ed1a8f8e51bf779",
     "sync-rules.md": "25df74ba7bf537e8d31eaf8d97f636f48667fe268b563bcab610f08b98a34649",
-    "verifier-contract.md": "c64c304f97ed1f3d226327bddd662e383dcc885eb53557293001c9b15a46ad85"
+    "verifier-contract.md": "5182b90440e93fc4064ce02e29450ded347e15def320b09203e87c57f5aa1bb5"
   },
   "template_baseline": "trusted",
   "template_hashes": {
-    "adapters/claude.md": "cee9ef97b93171835315b4a248672d35223c6d8dc4a809d471ae15bd27f5c001",
-    "adapters/codex.md": "1b15e9fea824d004f770e3fc27175381974162f64d9673fc322b2ea8421785d8",
-    "agent-kernel.md": "e49b6a1b0195e6298f76f1b196ae72628365ab96169247e8ad086b0ec8669269",
+    "adapters/claude.md": "a530ed808ec97e2d2164c0c29ec4c5c13d38f6ce7b2fdf1785d9018e58f34ba7",
+    "adapters/codex.md": "f651a55e94c29807ba6afa7a919d50bb50ac8058136d9a627c0b80b8a4e84804",
+    "agent-kernel.md": "5caf3532ef6c7abaf7d3cf24fcc37f8130f3985ec7c650787d699b1a246bd0a8",
     "checkpoint-contract.md": "b16eae8ef20e57bc75a442094e7cdef115c2ae714130fc6d265ee921d44a5fbf",
-    "doctrine.md": "180acbbfe75225a6e4def0de57bda7ddbaa558a936f7185333074980861166e9",
+    "doctrine.md": "c5548ddb48ba65dc552bcf1de1b1337e0d1fa4cf86f04eae3ca771b978b6ea36",
     "kernel.md": "5525097b237a889a73a9cf5e23ddc29b8f17d024cd91213ca2e5dc0b46db12c3",
-    "ledger-contract.md": "7398de47dc254bf68cae559ed9cef7fc6b4e1e738d30e1b755d4a3d973938bab",
+    "ledger-contract.md": "4e65e472498102a677bb811373dfcec89ea82218d6183de8e20d8d1500530532",
     "memory-contract.md": "511e59a313f3a863e9e0122856cc2e231366e0e9e5fad7622a753fb19cdab9a8",
     "runtime-reflexes/rules/rough-edges.v1.json": "5a71298c4bc36426f27f4e599e688f9ce6b08d2ff191c794c17d2a249f8d0c97",
     "runtime-reflexes/templates/rough-edges.v1.md": "15ecb9d61df75f6f7134d0d58d39e3792ca217fecaec10216ed1a8f8e51bf779",
     "sync-rules.md": "25df74ba7bf537e8d31eaf8d97f636f48667fe268b563bcab610f08b98a34649",
-    "verifier-contract.md": "c64c304f97ed1f3d226327bddd662e383dcc885eb53557293001c9b15a46ad85"
+    "verifier-contract.md": "5182b90440e93fc4064ce02e29450ded347e15def320b09203e87c57f5aa1bb5"
   }
 }

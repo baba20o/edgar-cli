@@ -116,14 +116,14 @@ Common commands:
 ```text
 uaf task --summary "<task>" --target "<outcome>" --scope "<scope>" --verifier "<verifier>" --verifier-ids <verifier-id[,verifier-id]>
 uaf task --from-finding <finding-event-id> --summary "<fix>"
-uaf finding --type rough_edge --scope "<scope>" --summary "<operator friction>"
+uaf finding --type rough_edge --task <task-id> --scope "<scope>" --summary "<operator friction>"
 uaf finding --type risk --severity medium --task <task-id> --summary "<risk>"
 uaf finding resolve --id <finding-event-id> --by <support-event-id> --summary "<resolved>"
 uaf debt list
 uaf show task <task-id>
 uaf trace --task <task-id> --verify-chain
 uaf ledger query --type finding --text "<text>"
-uaf note --type claim --summary "<claim>"
+uaf note --type claim --task <task-id> --summary "<claim>"
 uaf note --type blocker --task <task-id> --summary "<blocker>"
 uaf abort --task <task-id> --summary "<abort reason>"
 uaf gate --task <task-id> --related <claim-event-id> --summary "<human review needed>"
@@ -150,7 +150,7 @@ Finding records:
 - `uaf finding` appends a `finding` event with `finding_type` and `severity`.
 - `uaf finding resolve` appends a `finding_resolution` event linked to the original finding and evidence-bearing support.
 - Allowed finding types are `rough_edge`, `risk`, `idea`, `gap`, and `bug`.
-- If `--task` is omitted, `uaf finding` uses the latest open task; if no task exists, pass `--task`.
+- `uaf finding` can infer the target only when exactly one task is open. Otherwise, pass `--task <task-id>`.
 - `uaf finding list` shows open findings by default; use `--resolved` or `--all` for history.
 - `uaf task --from-finding <finding-event-id>` creates a linked follow-up task without marking the finding resolved.
 - Findings are operational signal, not evidence of completion or verification.

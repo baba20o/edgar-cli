@@ -10,7 +10,7 @@ Core rules:
 - Keep memory for durable truth and ledger for work events.
 - Prefer UAF CLI commands over hand-editing JSONL when the CLI can express the record.
 - Do not call work verified unless verifier evidence supports it.
-- Before committing non-trivial UAF work, run an opposite-brand adversarial review with `uaf adversarial-review`, address blockers, and record the reviewer verdict and orchestrator decision.
+- Before committing non-trivial UAF work, run an opposite-brand adversarial review. Prefer `uaf work review` on an ordinary named task without a thread; it routes through `uaf adversarial-review`. Use the standalone command for separate review missions. Address blockers and record the reviewer verdict and orchestrator decision.
 - Classify a divergence with an opposite-brand reviewer before resolving it; brand separation is useful but is not proof of independence. A FACTUAL divergence (is there a defect, does the reproduction reproduce, is the claim true) is settled by TESTING, never by argument. A JUDGMENT divergence (scope, trade-off, or design, where no reproduction settles it and neither party is simply correct) is resolved by a bounded divergence-debate: neither silently overrule nor silently defer, argue to convergence on the merits or to a human-gate tiebreaker, and record the decision.
 - Routine judgment within explicitly delegated scope does not require human sign-off. New task modes do not imply a human gate. Use `--human-gate-required` or `uaf gate` when the human reserves a decision, scope/permissions would expand, or risk exceeds delegated authority. Existing gates and chosen workflow gates remain binding. Record delegated decisions and their limits; they are not verifier evidence or human approval. Accepted risk still requires its explicit, authorized record.
 - Do not leave pending human gates silent; surface them with `uaf review` and prompt the human for approval, changes, rejection, or deferral.
@@ -28,7 +28,7 @@ citations mean unknown use. These observations never change completion authority
 Startup sequence:
 
 1. Run `uaf begin --query "<topic>"` to get readiness, open work, human gates, checkpoint excerpts, sync/check status, optional memory recall, and next commands in one read-only startup packet.
-2. Add `--task <task-id> --for continue` for known work. Unscoped startup is a repository overview: inspect ownership and scope with `uaf ops`, rather than reporting, approving, or stopping another session's work to clear it. Resolve shared integrity failures and selected-task blockers before mutation. Distinct task IDs do not establish disjoint file scope. `--query` and `--project` do not scope readiness.
+2. Use `--work <name> --work-session <session> --for continue` or `--task <task-id> --for continue` for known work. Unscoped startup is a repository overview: inspect ownership and scope with `uaf ops`, rather than reporting, approving, or stopping another session's work to clear it. Resolve shared integrity failures and selected-task blockers before mutation. Distinct task IDs do not establish disjoint file scope. `--query` and `--project` do not scope readiness.
 3. Use `uaf show`, `uaf trace`, or `uaf ledger query` for focused ledger inspection instead of grepping `.uaf/ledger.jsonl`.
 
 Use `uaf <command>` as the normal CLI form. In the UAF package repo, `node src/cli/main.js <command>` is equivalent when `uaf` is not on PATH.
@@ -66,15 +66,15 @@ uaf closeout
 uaf lifecycle audit
 uaf task --summary "<task>" --target "<outcome>" --scope "<scope>" --verifier "<verifier>" --verifier-ids <verifier-id[,verifier-id]>
 uaf task --from-finding <finding-event-id> --summary "<fix>"
-uaf finding --type rough_edge|risk|idea|gap|bug --summary "<finding>" --scope "<scope>"
+uaf finding --type rough_edge --task <task-id> --summary "<finding>" --scope "<scope>"
 uaf finding list --type rough_edge --limit 20
 uaf finding resolve --id <finding-event-id> --by <support-event-id> --summary "<resolved>"
 uaf debt list
 uaf note --type claim --task <task-id> --summary "<claim>"
 uaf verify --id <verifier-id> --claim <claim-event-id>
-uaf verify --id <verifier-id> --claim latest
+uaf verify --id <verifier-id> --claim latest --task <task-id>
 uaf verify bundle --ids <verifier-id[,verifier-id]> --claim <claim-event-id>
-uaf verify bundle --ids <verifier-id[,verifier-id]> --claim latest
+uaf verify bundle --ids <verifier-id[,verifier-id]> --claim latest --task <task-id>
 uaf abort --task <task-id> --summary "<abort reason>"
 uaf gate --task <task-id> --related <claim-event-id> --summary "<human review needed>"
 uaf review --apply <pending-gate-event-id> --approve --summary "<approved>"

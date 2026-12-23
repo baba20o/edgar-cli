@@ -121,10 +121,10 @@ Use `uaf verify` to run a configured verifier and record evidence:
 
 ```text
 uaf verify --id <verifier-id> --claim <claim-event-id>
-uaf verify --id <verifier-id> --claim latest
+uaf verify --id <verifier-id> --claim latest --task <task-id>
 uaf verify --id <verifier-id> --claim <claim-event-id> --complete
 uaf verify bundle --ids <verifier-id[,verifier-id]> --claim <claim-event-id>
-uaf verify bundle --ids <verifier-id[,verifier-id]> --claim latest
+uaf verify bundle --ids <verifier-id[,verifier-id]> --claim latest --task <task-id>
 uaf verify bundle --ids <verifier-id[,verifier-id]> --claim <claim-event-id> --complete
 ```
 
