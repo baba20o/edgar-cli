@@ -50,3 +50,11 @@ Thumbs.db
 .uaf/quarantine/
 .uaf/uaf.local.json
 # UAF-GITIGNORE-END
+
+# Private UAF state. Restore from a private backup on a new checkout;
+# the tracked configuration is not a replacement for the ledger.
+/.uaf/ledger.jsonl
+/.uaf/memory.jsonl
+/.uaf/memory.md
+/.uaf/field-guide.md
+/checkpoint.md
